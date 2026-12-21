@@ -4,6 +4,7 @@ import { Environment, Lightformer } from '@react-three/drei'
 import IntroScene from './scenes/IntroScene'
 import AboutScene from './scenes/AboutScene'
 import SkillsScene from './scenes/SkillsScene'
+import ProjectsScene from './scenes/ProjectsScene'
 import JourneyScene from './scenes/JourneyScene'
 
 function Ready({ onReady }) {
@@ -26,6 +27,7 @@ export default function Experience({ onReady }) {
         <IntroScene />
         <AboutScene />
         <SkillsScene />
+        <ProjectsScene />
         <JourneyScene />
         {/* Local studio lighting for reflections: no HDR download needed */}
         <Environment resolution={256} frames={1}>
