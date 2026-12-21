@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+/* ───────────── Design tokens (light) ───────────── */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --color-paper: #f5f2ed;
+  --color-paper-2: #ebe5dc;
+  --color-ink: #191614;
+  --color-ink-2: #463f38;
+  --color-muted: #7d746a;
+  --color-line: rgb(25 22 20 / 0.12);
+  --color-coral: #e4572e;
+
+  /* 3D palette, also used for small accents */
+  --color-lilac: #cdbdff;
+  --color-peach: #ffc8a8;
+  --color-mint: #bfe6d3;
+  --color-butter: #ffe5a0;
+  --color-sky: #bcd6ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  em {
+    font-style: normal;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+}
+
+/* Text column that leaves the right side free for the 3D scene on desktop */
+@utility column {
+  @apply w-full lg:max-w-[44rem];
+}
+
+@utility label {
+  @apply text-[11px] font-semibold tracking-[0.24em] text-muted uppercase;
+}
+
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover { background-size: 0% 1px; background-position: 100% 100%; }
+}
+
+/* Big display headings */
+@utility heading {
+  @apply font-display font-bold tracking-[-0.04em];
+}
+
+/*
+ * Empty-looking text "slots" that the 3D words are placed over.
+ * The real text stays in the DOM (SEO, screen readers) and becomes visible if WebGL is unavailable.
+ */
+@utility slot {
+  @apply font-display font-extrabold tracking-normal text-transparent select-none;
+}
+.no-webgl .slot { color: var(--color-ink); }
+.no-webgl #hello-slot { display: none; }
+
+/* Page background (see Backdrop.jsx) */
+.backdrop-grid {
+  background-image: radial-gradient(rgb(25 22 20 / 0.13) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+}
