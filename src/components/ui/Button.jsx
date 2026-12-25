@@ -2,7 +2,7 @@ const base =
   'group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60'
 
 const variants = {
-  solid: 'bg-ink text-paper hover:bg-coral',
+  solid: 'bg-ink text-paper hover:bg-coral-ink',
   outline: 'border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper',
 }
 

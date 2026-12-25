@@ -11,8 +11,9 @@ function rand(seed) {
 /**
  * A 3D word whose letters can scatter and re-assemble.
  * `getT(i, n)` returns 0 (letter in place) … 1 (letter flown away) for each letter, every frame.
+ * `getSway()` returns how strongly the letters bob, 0 … 1.
  */
-export function Word({ word, colors, material, getT, wave = true }) {
+export function Word({ word, colors, material, getT, getSway }) {
   const refs = useRef([])
   const mats = useMemo(
     () => (material ? [material] : colors.map((c) => new MeshStandardMaterial({ color: c, roughness: 0.42, metalness: 0 }))),
@@ -28,12 +29,13 @@ export function Word({ word, colors, material, getT, wave = true }) {
   )
 
   useFrame(({ clock }) => {
-    const time = journey.reduce || !wave ? 0 : clock.elapsedTime
+    const time = clock.elapsedTime
+    const sway = journey.reduce ? 0 : (getSway?.() ?? 1)
     word.letters.forEach((l, i) => {
       const m = refs.current[i]
       if (!m) return
       const t = getT(i, word.letters.length)
-      const still = 1 - t
+      const still = (1 - t) * sway
       m.visible = t < 0.995
       m.position.set(
         l.x + fly[i].d.x * t,

@@ -41,7 +41,7 @@ function Node({ done }) {
 function Status({ done, children }) {
   return (
     <span
-      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${done ? 'bg-ink/[0.06] text-ink-2' : 'bg-coral/10 text-coral'}`}
+      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${done ? 'bg-ink/[0.06] text-ink-2' : 'bg-coral/10 text-coral-ink'}`}
     >
       {children}
     </span>
@@ -56,7 +56,7 @@ function Step({ index, kind, done, status, children }) {
       <Reveal variant={right ? 'right' : 'left'} className={`md:row-start-1 ${right ? 'md:col-start-2' : 'md:col-start-1'}`}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-2">
           <span className="label">
-            <span className="text-coral tabular-nums">{String(index + 1).padStart(2, '0')}</span> · {kind}
+            <span className="text-coral-ink tabular-nums">{String(index + 1).padStart(2, '0')}</span> · {kind}
           </span>
           <Status done={done}>{status}</Status>
         </div>
@@ -90,7 +90,7 @@ export default function Journey() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="relative py-20 md:py-24">
+    <section id="journey" aria-labelledby="journey-title" className="relative pt-18 md:pt-24">
       <div className="shell">
         <div className="text-center">
           <SectionLabel index={2} center>
@@ -102,7 +102,7 @@ export default function Journey() {
           </SplitHeading>
         </div>
 
-          <ol ref={list} className="relative mt-12 md:mt-16">
+          <ol ref={list} className="relative mt-10 md:mt-14">
             {/* track + scroll-linked progress */}
             <span aria-hidden="true" className="absolute top-5 bottom-5 left-5 w-px -translate-x-1/2 bg-ink/10 md:left-1/2" />
             <motion.span

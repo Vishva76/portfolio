@@ -51,7 +51,8 @@ export const about = {
     { title: 'APIs & Backend', text: 'REST APIs with Node.js and Express, plus real-time features.', tags: ['Node.js', 'Express.js', 'Socket.IO'], color: '#ffc8a8' },
     { title: 'Data', text: 'Schema design and integration with MongoDB and PostgreSQL.', tags: ['MongoDB', 'PostgreSQL'], color: '#bfe6d3' },
     { title: 'Whole Product', text: 'Comfortable owning a feature from database to UI.', tags: ['Database → API → UI'], color: '#ffe5a0' },
-  ],}
+  ],
+}
 
 /** `color` is the brand tint used on hover. */
 export const skillGroups = [
@@ -143,7 +144,7 @@ export const education = [
     current: true,
   },
   {
-    degree: "Bachelor's Degree",
+    degree: 'Bachelor of Computer Applications (BCA)',
     institution: 'Saurashtra University',
     url: 'https://sauuni.ac.in/',
     status: 'Completed',

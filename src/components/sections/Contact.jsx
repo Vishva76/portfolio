@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { profile, socials } from '../../data/content'
 import { validateContact, LIMITS } from '../../utils/validateContact'
-import { buildMailto, isContactConfigured, sendContactMessage } from '../../services/contact'
+import { buildGmailUrl, buildMailto, isContactConfigured, sendContactMessage } from '../../services/contact'
 import SectionLabel from '../ui/SectionLabel'
 import Reveal from '../ui/Reveal'
 import Button from '../ui/Button'
@@ -22,7 +22,7 @@ function Field({ name, label, error, as = 'input', value, inputRef, className = 
           {label}
         </label>
         {name === 'message' && (
-          <span className={`text-xs tabular-nums ${value.length > LIMITS.message ? 'text-coral' : 'text-muted'}`}>
+          <span className={`text-xs tabular-nums ${value.length > LIMITS.message ? 'text-coral-ink' : 'text-muted'}`}>
             {value.length}/{LIMITS.message}
           </span>
         )}
@@ -34,7 +34,7 @@ function Field({ name, label, error, as = 'input', value, inputRef, className = 
         value={value}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errId : undefined}
-        className={`mt-2 w-full border-b bg-transparent py-3 text-lg outline-none placeholder:text-ink/30 transition-colors duration-300 ${
+        className={`mt-2 w-full border-b bg-transparent py-3 text-lg outline-none placeholder:text-ink/55 transition-colors duration-300 ${
           error ? 'border-coral' : 'border-ink/20 hover:border-ink/40 focus:border-ink'
         } ${as === 'textarea' ? 'min-h-32 resize-y' : ''}`}
         {...rest}
@@ -46,7 +46,7 @@ function Field({ name, label, error, as = 'input', value, inputRef, className = 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-2 text-sm text-coral"
+            className="mt-2 text-sm text-coral-ink"
           >
             {error}
           </motion.p>
@@ -69,7 +69,7 @@ function ContactForm() {
     const next = { ...values, [name]: value }
     setValues(next)
     if (touched[name]) setErrors((prev) => ({ ...prev, [name]: validateContact(next)[name] }))
-    if (status.type === 'error') setStatus({ type: 'idle', message: '' })
+    if (status.type === 'error' || status.type === 'handoff') setStatus({ type: 'idle', message: '' })
   }
 
   function blur(e) {
@@ -94,6 +94,7 @@ function ContactForm() {
     // No backend connected yet: hand the message to the visitor's email app (clearly labelled on the button).
     if (!isContactConfigured) {
       window.location.href = buildMailto(profile.email, values)
+      setStatus({ type: 'handoff', message: '' })
       return
     }
 
@@ -139,8 +140,18 @@ function ContactForm() {
 
       <div aria-live="polite" className="sm:col-span-2 empty:hidden">
         {(status.type === 'success' || status.type === 'error') && (
-          <p role={status.type === 'error' ? 'alert' : 'status'} className={`text-sm ${status.type === 'success' ? 'text-emerald-700' : 'text-coral'}`}>
+          <p role={status.type === 'error' ? 'alert' : 'status'} className={`text-sm ${status.type === 'success' ? 'text-emerald-700' : 'text-coral-ink'}`}>
             {status.message}
+          </p>
+        )}
+        {/* mailto: does nothing on devices without an email app, so always offer another way */}
+        {status.type === 'handoff' && (
+          <p role="status" className="text-sm leading-relaxed text-ink-2">
+            Your email app should be open now. Nothing happened?{' '}
+            <a href={buildGmailUrl(profile.email, values)} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-ink">
+              Send it with Gmail<span className="sr-only"> (opens in a new tab)</span>
+            </a>{' '}
+            or write to {profile.email}.
           </p>
         )}
       </div>
@@ -160,7 +171,7 @@ function ContactForm() {
 /** Last chapter: heading, then links + form. */
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative pt-16 pb-24 md:pt-20">
+    <section id="contact" aria-labelledby="contact-title" className="relative pt-16 pb-18 md:pt-20 md:pb-24">
       <div className="shell">
         <SectionLabel index={5} center>
           Contact
@@ -173,7 +184,7 @@ export default function Contact() {
           Have a role, a project or just want to say hello? My inbox is open.
         </Reveal>
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-12">
+        <div className="mt-10 grid gap-12 md:mt-14 lg:grid-cols-12">
           <Reveal variant="left" className="lg:col-span-4">
             <ul className="border-t border-ink/80">
               {socials.map(({ label, href, handle }) => {
@@ -187,7 +198,7 @@ export default function Contact() {
                     >
                       <span className="min-w-0">
                         <span className="label block">{label}</span>
-                        <span className="mt-1 block truncate font-semibold transition-colors group-hover:text-coral">{handle}</span>
+                        <span className="mt-1 block truncate font-semibold transition-colors group-hover:text-coral-ink">{handle}</span>
                       </span>
                       <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                         ↗
@@ -199,7 +210,7 @@ export default function Contact() {
               })}
             </ul>
           </Reveal>
-          <Reveal variant="flip" delay={0.15} className="lg:col-span-7 lg:col-start-6">
+          <Reveal delay={0.15} className="lg:col-span-7 lg:col-start-6">
             <ContactForm />
           </Reveal>
         </div>

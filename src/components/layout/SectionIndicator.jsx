@@ -4,12 +4,12 @@ import { navLinks } from '../../data/content'
 
 const NAMES = ['Intro', ...navLinks.map((l) => l.label)]
 
-/** Fixed "03 / 07 Skills" marker on the right edge: where you are on the journey. */
+/** Fixed "Tech 03 / 05" marker on the right edge. Numbers match the section labels, so the intro has none. Wide screens only: it would sit on top of the content otherwise. */
 export default function SectionIndicator() {
   const n = useCurrentSection()
   if (n === SECTION_IDS.length - 1) return null // keep the contact form clear
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed right-6 bottom-6 z-40 hidden items-end gap-4 lg:flex">
+    <div aria-hidden="true" className="pointer-events-none fixed right-6 bottom-6 z-40 hidden items-end gap-4 2xl:flex">
       <div className="text-right">
         <AnimatePresence mode="wait">
           <motion.p
@@ -23,9 +23,11 @@ export default function SectionIndicator() {
             {NAMES[n]}
           </motion.p>
         </AnimatePresence>
-        <p className="label tabular-nums">
-          {String(n + 1).padStart(2, '0')} / {String(SECTION_IDS.length).padStart(2, '0')}
-        </p>
+        {n > 0 && (
+          <p className="label tabular-nums">
+            {String(n).padStart(2, '0')} / {String(navLinks.length).padStart(2, '0')}
+          </p>
+        )}
       </div>
       <div className="flex flex-col gap-1.5 pb-1">
         {SECTION_IDS.map((id, i) => (

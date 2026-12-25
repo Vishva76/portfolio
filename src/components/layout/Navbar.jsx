@@ -29,10 +29,12 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <nav
-        aria-label="Primary"
-        className={`shell flex items-center justify-between py-4 transition-colors duration-500 ${scrolled && !open ? 'bg-paper/80 backdrop-blur-md' : ''}`}
-      >
+      {/* own layer: a backdrop filter on <header> itself would trap the full-screen mobile menu inside it */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 bg-paper/80 backdrop-blur-md transition-opacity duration-500 ${scrolled && !open ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <nav aria-label="Primary" className="shell flex items-center justify-between py-4">
         <a href="#top" className="flex items-center gap-3" aria-label={`${profile.name}, back to top`}>
           <Logo />
         </a>
@@ -61,7 +63,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-coral sm:inline-block"
+            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-coral-ink sm:inline-block"
           >
             Let&apos;s talk
           </a>

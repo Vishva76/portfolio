@@ -3,7 +3,6 @@ import { Canvas } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import IntroScene from './scenes/IntroScene'
 import AboutScene from './scenes/AboutScene'
-import SkillsScene from './scenes/SkillsScene'
 import ProjectsScene from './scenes/ProjectsScene'
 import JourneyScene from './scenes/JourneyScene'
 
@@ -26,7 +25,6 @@ export default function Experience({ onReady }) {
       <Suspense fallback={null}>
         <IntroScene />
         <AboutScene />
-        <SkillsScene />
         <ProjectsScene />
         <JourneyScene />
         {/* Local studio lighting for reflections: no HDR download needed */}

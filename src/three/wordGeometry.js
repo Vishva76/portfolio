@@ -1,9 +1,10 @@
-import { Vector3 } from 'three'
+import { Box2, Vector2, Vector3 } from 'three'
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js'
 import fontData from './fonts/bricolage-800.json'
 
 const font = new FontLoader().parse(fontData)
+const BEVEL = 0.022
 
 /** Splits a word into one bevelled 3D mesh per letter, laid out with the font's real spacing. */
 export function buildWord(text, { depth = 0.3, tracking = 0.01 } = {}) {
@@ -16,7 +17,7 @@ export function buildWord(text, { depth = 0.3, tracking = 0.01 } = {}) {
     if (ch.trim()) {
       const geo = new TextGeometry(ch, {
         font, size: 1, depth, curveSegments: 10,
-        bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.022, bevelSegments: 4,
+        bevelEnabled: true, bevelThickness: 0.035, bevelSize: BEVEL, bevelSegments: 4,
       })
       geo.computeBoundingBox()
       const bb = geo.boundingBox
@@ -35,4 +36,15 @@ export function buildWord(text, { depth = 0.3, tracking = 0.01 } = {}) {
     l.y -= (top + bottom) / 2
   })
   return { letters, width, height: top - bottom }
+}
+
+/** The opening inside a round letter such as "o": its size, and its centre relative to the letter's centre. */
+export function letterOpening(ch) {
+  const box = (points) => new Box2().setFromPoints(points)
+  const [shape] = font.generateShapes(ch, 1)
+  const outer = box(shape.getPoints()).getCenter(new Vector2())
+  const hole = box(shape.holes[0].getPoints())
+  const size = hole.getSize(new Vector2())
+  const centre = hole.getCenter(new Vector2()).sub(outer)
+  return { x: centre.x, y: centre.y, w: size.x - 2 * BEVEL, h: size.y - 2 * BEVEL }
 }

@@ -21,37 +21,42 @@ function Word({ children, progress, range }) {
   )
 }
 
-/** Chapter 2: the statement lights up word by word while pinned, then the details follow. */
+/**
+ * Chapter 2: the statement lights up word by word as it scrolls by, then the details follow.
+ * The negative margin takes back the empty lower part of the hero's full-height stage.
+ */
 export default function About() {
   const ref = useRef(null)
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
   const words = about.lead.split(' ')
 
   return (
-    <section id="about" aria-labelledby="about-title">
-      <div ref={ref} className="relative h-[260vh]">
-        <div id="about-stage" className="sticky top-0 flex h-svh items-center justify-center overflow-hidden px-6">
-          <div className="max-w-4xl text-center">
-            <SectionLabel index={1} center>
-              About me
-            </SectionLabel>
-            <h2 id="about-title" className="sr-only">
-              About me
-            </h2>
-            <p className="heading text-[clamp(2rem,4.6vw,4.2rem)] leading-[1.08] text-balance">
-              {words.map((w, i) => (
-                <Word key={i} progress={p} range={[0.1 + (i / words.length) * 0.7, 0.1 + ((i + 1) / words.length) * 0.7]}>
-                  {w}
-                </Word>
-              ))}
-            </p>
-          </div>
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="relative mt-[min(0px,calc((36rem-100svh)/2))] md:mt-[min(0px,calc((44rem-100svh)/2))]"
+    >
+      <div id="about-stage" className="flex justify-center px-6 pt-6 pb-16 md:pb-20">
+        <div className="max-w-4xl text-center">
+          <SectionLabel index={1} center>
+            About me
+          </SectionLabel>
+          <h2 id="about-title" className="sr-only">
+            About me
+          </h2>
+          <p ref={ref} className="heading text-[clamp(2rem,4.6vw,4.2rem)] leading-[1.08] text-balance">
+            {words.map((w, i) => (
+              <Word key={i} progress={p} range={[i / words.length, (i + 1) / words.length]}>
+                {w}
+              </Word>
+            ))}
+          </p>
         </div>
       </div>
 
-      <div className="shell relative pb-8">
+      <div className="shell relative">
         <DrawLine className="bg-ink/15" />
-        <div className="grid gap-12 pt-14 lg:grid-cols-12">
+        <div className="grid gap-10 pt-10 md:gap-12 md:pt-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
             {about.paragraphs.map((t, i) => (
               <Reveal as="p" key={i} variant="left" delay={i * 0.12} className="leading-relaxed text-pretty text-ink-2 md:text-lg">

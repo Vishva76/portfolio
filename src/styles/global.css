@@ -1,18 +1,21 @@
 @import 'tailwindcss';
 
+/* `short:` = laptop screens with little height */
+@custom-variant short (@media (max-height: 760px));
+
 /* ───────────── Design tokens (light) ───────────── */
 @theme {
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-logo: 'Instrument Serif', ui-serif, Georgia, serif;
 
   --color-paper: #f5f2ed;
   --color-paper-2: #ebe5dc;
   --color-ink: #191614;
   --color-ink-2: #463f38;
-  --color-muted: #7d746a;
+  --color-muted: #6c645b;
   --color-line: rgb(25 22 20 / 0.12);
   --color-coral: #e4572e;
+  --color-coral-ink: #b93d17; /* coral for small text and button hovers (readable contrast) */
 
   /* 3D palette, also used for small accents */
   --color-lilac: #cdbdff;
@@ -25,16 +28,28 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
   }
+  /*
+   * Room for the fixed navbar when jumping to a section or tabbing to a link.
+   * Don't use scroll-padding on <html> for this: it also shifts the browser's scroll-driven
+   * animations, so fades run 4.5rem ahead of everything else.
+   */
+  section[id]:not(#top),
+  :focus-visible {
+    scroll-margin-top: 4.5rem;
+  }
   ::selection {
     background: var(--color-ink);
     color: var(--color-paper);
+  }
+  /* Reveal animations start off to the side; never let them widen the page (hides the menu on phones) */
+  #root {
+    overflow-x: clip;
   }
   em {
     font-style: normal;

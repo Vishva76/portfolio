@@ -2,7 +2,7 @@
 
 Personal portfolio of **Vishva Patel**, MERN Stack / Full-Stack Developer at Kira Intrilogy.
 
-A light, scroll-driven site with 3D elements: a big 3D "Hello", the name assembling from letters, a logo orbit for the tech stack and a 3D object for each step of the journey.
+A light, scroll-driven site with 3D elements: a big 3D "Hello" you fly through to reach the name, project tiles and a 3D object for each step of the journey.
 
 ## Tech
 
@@ -22,8 +22,12 @@ npm run lint
 
 ## Contact form
 
-By default the form opens your email app with the message filled in.
+By default the form opens the visitor's email app with the message filled in, and offers Gmail as a fallback.
 To send messages through a form service instead, copy `.env.example` to `.env` and set `VITE_CONTACT_ENDPOINT`.
+
+## Link previews
+
+Set `VITE_SITE_URL` in `.env` (or in your host's settings) to the site's public address so shared links show `public/og-image.png`. On Vercel this is detected automatically.
 
 ## Editing content
 

@@ -16,7 +16,7 @@ function RotatingTitle() {
   return (
     <span className="relative inline-flex h-[1.3em] overflow-hidden align-bottom">
       <span className="sr-only">{profile.titles.join(' and ')}</span>
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={i}
           aria-hidden="true"
@@ -34,21 +34,29 @@ function RotatingTitle() {
 }
 
 /**
- * Chapter 1 (pinned for ~3 screens). The 3D "Hello" sits over #hello-slot and
- * "Vishva" over #name-slot; the 3D scene reads this section's scroll progress.
+ * Chapter 1 (pinned for ~1.7 screens). The 3D "Hello" sits over #hello-slot; scrolling flies through
+ * its "o" to "Vishva", which lands on #name-slot. The 3D scene reads this section's scroll progress.
  */
 export default function Hero() {
   const ref = useRef(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const hint = useTransform(p, [0, 0.06], [1, 0])
-  const hiOpacity = useTransform(p, [0.4, 0.52], [0, 1])
-  const hiY = useTransform(p, [0.4, 0.52], [24, 0])
-  const restOpacity = useTransform(p, [0.62, 0.76], [0, 1])
-  const restY = useTransform(p, [0.62, 0.76], [30, 0])
-  const restEvents = useTransform(p, (v) => (v > 0.6 ? 'auto' : 'none'))
+  const hiOpacity = useTransform(p, [0.58, 0.68], [0, 1])
+  const hiY = useTransform(p, [0.58, 0.68], [24, 0])
+  const restOpacity = useTransform(p, [0.66, 0.78], [0, 1])
+  const restY = useTransform(p, [0.66, 0.78], [30, 0])
+  const note = useTransform(p, [0.86, 0.97], [1, 0]) // gone before the About section slides over it
+  const restEvents = useTransform(p, (v) => (v > 0.66 ? 'auto' : 'none'))
+
+  // Keyboard users can tab to the buttons before they have faded in: bring them into view
+  const revealRest = () => {
+    if (p.get() >= 0.78) return
+    const el = ref.current
+    window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.88 })
+  }
 
   return (
-    <section id="top" ref={ref} aria-label="Introduction" className="relative h-[340vh]">
+    <section id="top" ref={ref} aria-label="Introduction" className="relative h-[270vh]">
       <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
         <p id="hello-slot" aria-hidden="true" className="slot absolute text-[clamp(6.5rem,28vw,25rem)] leading-none">
           Hello
@@ -64,7 +72,7 @@ export default function Hero() {
             </span>
             <span className="sr-only"> Patel</span>
           </h1>
-          <motion.div style={{ opacity: restOpacity, y: restY, pointerEvents: restEvents }} className="mt-2 flex flex-col items-center">
+          <motion.div onFocus={revealRest} style={{ opacity: restOpacity, y: restY, pointerEvents: restEvents }} className="mt-2 flex flex-col items-center">
             <p className="heading text-xl md:text-3xl">
               <RotatingTitle />
             </p>
@@ -79,6 +87,9 @@ export default function Hero() {
         </div>
 
         <motion.div style={{ opacity: hint }} className="absolute bottom-8 flex flex-col items-center gap-3">
+          <span className="mb-3 text-center text-sm font-semibold md:hidden">
+            {profile.name} · {profile.title}
+          </span>
           <span className="label">Scroll to say hi</span>
           <span className="relative block h-10 w-px overflow-hidden bg-ink/15">
             <motion.span
@@ -89,10 +100,10 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <p className="label absolute bottom-8 left-6 hidden items-center gap-2 md:flex">
+        <motion.p style={{ opacity: note }} className="label absolute bottom-8 left-6 hidden items-center gap-2 md:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           {profile.titles.join(' · ')} · Currently at {profile.company}
-        </p>
+        </motion.p>
       </div>
     </section>
   )

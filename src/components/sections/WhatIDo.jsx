@@ -67,9 +67,9 @@ function Row({ item, index }) {
 
 export default function WhatIDo() {
   return (
-    <section aria-labelledby="what-title" className="relative pt-20 pb-4 md:pt-28 md:pb-8">
+    <section aria-labelledby="what-title" className="relative pt-18 md:pt-24">
       <div className="shell">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-6 md:mb-12">
           <SplitHeading id="what-title" className="heading text-5xl leading-[0.95] md:text-7xl">
             <Words>What I</Words>
             <Words className="text-coral">do.</Words>
