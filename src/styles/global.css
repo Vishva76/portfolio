@@ -91,6 +91,23 @@
   &:hover { background-size: 0% 1px; background-position: 100% 100%; }
 }
 
+/* Card tint that follows the cursor: set --tint, and --x / --y on pointer move */
+@utility glow {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(18rem circle at var(--x, 50%) var(--y, 0%), var(--tint), transparent 75%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  @media (hover: hover) {
+    &:hover::before { opacity: 0.6; }
+  }
+}
+
 /* Big display headings */
 @utility heading {
   @apply font-display font-bold tracking-[-0.04em];

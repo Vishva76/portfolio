@@ -5,6 +5,16 @@ import Reveal from '../ui/Reveal'
 import { SplitHeading, Words } from '../ui/SplitText'
 import { inView, pop, stagger } from '../ui/variants'
 
+// Soft tint that follows the cursor on each card
+const TINTS = ['--color-lilac', '--color-peach', '--color-mint', '--color-sky', '--color-butter', '--color-peach']
+
+/** Tells the card where the cursor is (see the `glow` utility). */
+const trackCursor = (e) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
+}
+
 /** Chapter 3: one compact card per area. */
 export default function Skills() {
   return (
@@ -27,7 +37,9 @@ export default function Skills() {
               key={group.title}
               as="article"
               delay={0.08 * (i % 3)}
-              className="flex flex-col rounded-2xl border border-line bg-paper/85 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-ink/35"
+              onPointerMove={trackCursor}
+              style={{ '--tint': `var(${TINTS[i % TINTS.length]})` }}
+              className="glow relative flex flex-col rounded-2xl border border-line bg-paper/85 p-6 backdrop-blur-sm transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-[0_18px_36px_-20px_rgb(25_22_20/0.35)]"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="heading text-2xl">{group.title}</h3>
